@@ -69,5 +69,34 @@ public static class Demo3AbstractInterface
                 Console.WriteLine($"{a.Nama}: {penilai.Evaluasi()}");
             }
         }
+
+        // LaporanHarian memakai abstract method dan interface sekaligus untuk menghitung konflik per hari.
+        Console.WriteLine("\n-- LaporanHarian: skor konflik per hari --");
+        DompetKeluarga dompetGame = new DompetKeluarga(1_000_000);
+        StatusKeluarga statusGame = new StatusKeluarga();
+
+        LaporanHarian hari1 = new LaporanHarian(1);
+        AktivitasHarian[] pilihanHari1 = { merokok, judol, judol, judol };
+        foreach (AktivitasHarian a in pilihanHari1)
+        {
+            hari1.Jalankan(a, statusGame, dompetGame);
+            Console.WriteLine($"Hari {hari1.Hari}, {a.Nama}: skor konflik {hari1.SkorKonflik} | saldo {Rp(dompetGame.Saldo)} | kepercayaan {statusGame.KepercayaanIstri}");
+        }
+
+        LaporanHarian hari2 = new LaporanHarian(2);
+        AktivitasHarian[] pilihanHari2 = { bekerja, memancing };
+        foreach (AktivitasHarian a in pilihanHari2)
+        {
+            hari2.Jalankan(a, statusGame, dompetGame);
+            Console.WriteLine($"Hari {hari2.Hari}, {a.Nama}: skor konflik {hari2.SkorKonflik} | saldo {Rp(dompetGame.Saldo)} | kepercayaan {statusGame.KepercayaanIstri}");
+        }
+
+        // Satu array interface berisi class yang tidak punya hubungan pewarisan.
+        Console.WriteLine("\n-- Interface IDapatDievaluasi (lintas class) --");
+        IDapatDievaluasi[] dinilai = { judol, hari1, hari2 };
+        foreach (IDapatDievaluasi d in dinilai)
+        {
+            Console.WriteLine($"{d.GetType().Name}: {d.Evaluasi()}");
+        }
     }
 }
