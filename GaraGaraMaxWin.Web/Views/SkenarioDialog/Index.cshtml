@@ -1,0 +1,42 @@
+@using System.Globalization
+@model IReadOnlyList<GaraGaraMaxWin.Core.Models.SkenarioDialog>
+@{ ViewData["Title"] = "Skenario Dialog"; }
+
+<h1>Skenario Dialog</h1>
+
+@if (TempData["Pesan"] is string pesan)
+{
+    <div class="alert alert-success" role="status">@pesan</div>
+}
+
+<p><a asp-action="Create" class="btn btn-primary">Tambah skenario</a></p>
+
+@if (Model.Count == 0)
+{
+    <p>Belum ada skenario. Tambahkan adegan pertama untuk game.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Judul</th><th>Tokoh</th><th>Dialog</th><th>Saldo (Rp)</th><th>Stres</th><th>Kepercayaan</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Judul</td>
+                <td>@s.KodeKarakter</td>
+                <td>@s.Dialog</td>
+                <td>@s.DampakSaldo.ToString("N0", new CultureInfo("id-ID"))</td>
+                <td>@s.DampakStres</td>
+                <td>@s.DampakKepercayaan</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@s.Id">Ubah</a> |
+                    <a asp-action="Delete" asp-route-id="@s.Id">Hapus</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
