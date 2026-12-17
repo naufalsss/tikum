@@ -1,0 +1,39 @@
+@model GaraGaraMaxWin.Core.ViewModels.SkenarioDialogViewModel
+
+<div class="mb-3">
+    <label asp-for="Judul" class="form-label"></label>
+    <input asp-for="Judul" class="form-control" />
+    <span asp-validation-for="Judul" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="KodeKarakter" class="form-label"></label>
+    <select asp-for="KodeKarakter" class="form-select">
+        <option value="">Pilih tokoh</option>
+        <option value="HND">Pak Hendra</option>
+        <option value="RHM">Bu Rahma</option>
+        <option value="FJR">Fajar</option>
+    </select>
+    <span asp-validation-for="KodeKarakter" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Dialog" class="form-label"></label>
+    <textarea asp-for="Dialog" class="form-control"></textarea>
+    <span asp-validation-for="Dialog" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="DampakSaldo" class="form-label"></label>
+    <input asp-for="DampakSaldo" class="form-control" />
+    <span asp-validation-for="DampakSaldo" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="DampakStres" class="form-label"></label>
+    <input asp-for="DampakStres" class="form-control" />
+    <span asp-validation-for="DampakStres" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="DampakKepercayaan" class="form-label"></label>
+    <input asp-for="DampakKepercayaan" class="form-control" />
+    <span asp-validation-for="DampakKepercayaan" class="text-danger"></span>
+</div>
+<button type="submit" class="btn btn-primary">Simpan</button>
+<a asp-action="Index" class="btn btn-secondary">Batal</a>

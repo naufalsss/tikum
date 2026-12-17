@@ -1,0 +1,10 @@
+@model GaraGaraMaxWin.Core.Models.SkenarioDialog
+@{ ViewData["Title"] = "Hapus Skenario"; }
+
+<h1>Hapus Skenario</h1>
+<p>Yakin ingin menghapus skenario <strong>@Model.Judul</strong>? Data tidak bisa dikembalikan.</p>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Hapus</button>
+    <a asp-action="Index" class="btn btn-secondary">Batal</a>
+</form>
