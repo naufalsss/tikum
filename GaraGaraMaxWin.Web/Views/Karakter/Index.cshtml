@@ -1,0 +1,31 @@
+@using GaraGaraMaxWin.Core.Models
+@model IEnumerable<Karakter>
+@{
+    ViewData["Title"] = "Daftar Karakter";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Kode</th>
+            <th>Nama</th>
+            <th>Peran</th>
+            <th>Umur</th>
+            <th>Dialog</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Karakter k in Model)
+        {
+            <tr>
+                <td>@k.Kode</td>
+                <td>@k.Nama</td>
+                <td>@k.Peran</td>
+                <td>@k.Umur</td>
+                <td>@k.Bicara()</td>
+            </tr>
+        }
+    </tbody>
+</table>
