@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="GaraGaraMaxWin.Core/GaraGaraMaxWin.Core.csproj" />
   <Project Path="GaraGaraMaxWin.Demo/GaraGaraMaxWin.Demo.csproj" />
+  <Project Path="GaraGaraMaxWin.Web/GaraGaraMaxWin.Web.csproj" />
 </Solution>
